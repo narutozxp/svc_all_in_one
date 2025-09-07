@@ -1,0 +1,6 @@
+pre_trained_model/**/*.pth filter=lfs diff=lfs merge=lfs -text
+pre_trained_model/**/*.pt filter=lfs diff=lfs merge=lfs -text
+pretrain/**/*.pt filter=lfs diff=lfs merge=lfs -text
+pretrain/**/model filter=lfs diff=lfs merge=lfs -text
+models/**/*.pt filter=lfs diff=lfs merge=lfs -text
+models/**/*.pth filter=lfs diff=lfs merge=lfs -text
