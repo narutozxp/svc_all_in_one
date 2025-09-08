@@ -1,0 +1,42 @@
+[project]
+name = "so-vits-svc"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10.18"
+dependencies = [
+    "edge-tts>=7.2.3",
+    "einops>=0.8.1",
+    "fairseq==0.12.2",
+    "faiss-cpu>=1.8.0.post1",
+    "ffmpeg-python>=0.2.0",
+    "flask>=3.1.2",
+    "flask-cors>=6.0.1",
+    "gradio==3.36.1",
+    "langdetect>=1.0.9",
+    "librosa==0.9.1",
+    "local-attention>=1.11.2",
+    "loguru>=0.7.3",
+    "numpy==1.23.5",
+    "nvidia-ml-py>=13.580.65",
+    "onnx>=1.19.0",
+    "onnxoptimizer>=0.3.13",
+    "onnxsim>=0.4.36",
+    "pip==20.0.2",
+    "praat-parselmouth>=0.4.6",
+    "pyworld==0.3.2",
+    "pyyaml>=6.0.2",
+    "rich>=14.1.0",
+    "scikit-maad>=1.5.1",
+    "scipy==1.10.0",
+    "setuptools==70.2.0",
+    "soundfile==0.12.1",
+    "tensorboard>=2.20.0",
+    "tensorboardx>=2.6.4",
+    "torch>=2.8.0",
+    "torchaudio>=2.8.0",
+    "torchcrepe>=0.0.24",
+    "tqdm>=4.67.1",
+    "transformers>=4.56.1",
+    "volcengine>=1.0.198",
+]

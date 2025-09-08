@@ -136,7 +136,7 @@ class ReleasePacker:
         config_template = _template.read()
         diff_config_template = _d_template.read()
         spk_dict = self.spk_to_dict()
-        _net = torch.load(os.path.join(ckpt_read_dir, self.model), map_location='cpu')
+        _net = torch.load(os.path.join(ckpt_read_dir, self.model), map_location='cpu', weights_only=False)
         emb_dim, model_dim = _net['model'].get('emb_g.weight', torch.empty(0, 0)).size()
         vol_emb = _net['model'].get('emb_vol.weight')
         if vol_emb is not None:
@@ -159,7 +159,7 @@ class ReleasePacker:
             raise Exception("Config is not compatible with the model")
         
         if diff_model != "no_diff":
-            _diff = torch.load(os.path.join(diff_read_dir, diff_model), map_location='cpu')
+            _diff = torch.load(os.path.join(diff_read_dir, diff_model), map_location='cpu', weights_only=False)
             _, diff_dim = _diff["model"].get("unit_embed.weight", torch.empty(0, 0)).size()
             if diff_dim == 256:
                 diff_config_template['data']['encoder'] = 'hubertsoft'
@@ -253,7 +253,7 @@ def save_default_settings(log_interval,eval_interval,keep_ckpts,batch_size,learn
 
 def get_model_info(choice_ckpt):
     pthfile = os.path.join(ckpt_read_dir, choice_ckpt)
-    net = torch.load(pthfile, map_location=torch.device('cpu')) #cpu load to avoid using gpu memory
+    net = torch.load(pthfile, map_location=torch.device('cpu'), weights_only=False) #cpu load to avoid using gpu memory
     spk_emb = net["model"].get("emb_g.weight")
     if spk_emb is None:
         return "所选模型缺少emb_g.weight，你可能选择了一个底模"
@@ -345,7 +345,7 @@ def load_model_func(ckpt_name,cluster_name,config_name,enhance,diff_model_name,d
         k_step_max = _content["model"].get('k_step_max', 0) if _content["model"].get('k_step_max', 0) != 0 else 1000
         _diff.save(_content)
     if not only_diffusion:
-        net = torch.load(ckpt_path, map_location=torch.device('cpu'))
+        net = torch.load(ckpt_path, map_location=torch.device('cpu'), weights_only=False)
     #读取模型各维度并比对，还有小可爱无视提示硬要加载底模的就返回个未初始张量
         emb_dim, model_dim = net["model"].get("emb_g.weight", torch.empty(0, 0)).size() 
         if emb_dim > config["model"]["n_speakers"]:
