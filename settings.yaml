@@ -1,7 +1,7 @@
 sovits_params:
-  log_interval: 200
-  eval_interval: 800
-  keep_ckpts: 3
+  log_interval: 20
+  eval_interval: 100
+  keep_ckpts: 5
   batch_size: 44
   learning_rate: 0.0001
   amp_dtype: fp32
@@ -11,14 +11,14 @@ diff_params:
   cache_all_data: true
   cache_device: cuda
   amp_dtype: fp32
-  diff_batch_size: 24
+  diff_batch_size: 48
   diff_lr: 0.0002
   diff_interval_log: 10
   diff_interval_val: 2000
   diff_force_save: 10000
   diff_k_step_max: false
 webui_settings:
-  second_dir: true
+  second_dir: false
 sami_settings:
   access_key: ''
   secret_key: ''

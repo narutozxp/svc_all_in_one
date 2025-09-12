@@ -32,7 +32,7 @@ spk:
   syz: 0
 train:
   amp_dtype: fp32
-  batch_size: 24
+  batch_size: 48
   cache_all_data: true
   cache_device: cuda
   cache_fp16: true
@@ -47,5 +47,5 @@ train:
   save_opt: false
   weight_decay: 0
 vocoder:
-  ckpt: pretrain/nsf_hifigan/model
+  ckpt: pretrain/nsf_hifigan_finetuned/model
   type: nsf-hifigan
